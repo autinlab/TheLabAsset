@@ -8,7 +8,7 @@ the ribosome picks and map fetched from EMPIAR and EMDB.
 
 | file | what | grid | voxel | bytes | sha256 |
 |---|---|---|---|---|---|
-| `YTC043_2_lam3_1_ts_005_bin3.mrc` | tomogram, mean of each 3×3×3 block, float32 (mode 2) | 227 × 320 × 111 | 29.94 Å | 32,253,184 | `0309a784ff1f09dac92dde019bc8a3d4e71831c9ea17d2c7363f9ef998aafd46` |
+| `YTC043_2_lam3_1_ts_005_bin3.mrc` | tomogram, mean of each 3×3×3 block, float32 (mode 2); 37 corrupt voxels of the published file set to its mean first | 227 × 320 × 111 | 29.94 Å | 32,253,184 | `94339c01f575982aff6b1f4d0180011fc5e6abf3c19885d16e9b1d0645468bbe` |
 | `YTC043_2_lam3_1_ts_005_labels_bin3.mrc` | membrane labels, the commonest non-zero label of each block, int8 (mode 0) | 227 × 320 × 111 | 29.94 Å | 8,064,064 | `5b81ebd8729a884d22676b024c0dcac685caab7909289389404b20d0fe1245c0` |
 
 Labels: **1** inner membrane, **2** outer membrane, 0 elsewhere. (Not stated in the deposition: the ribosome picks lie a
