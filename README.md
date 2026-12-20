@@ -7,9 +7,10 @@ building in the 1920s, made from single photos and from a short phone video.
 splat/        3D Gaussian Splatting .ply files (SHARP, one photo each)
 mesh/         textured / vertex-colored meshes (.glb, .usdz)
 sprites/      cellPAINT 2D sprites (PNG) and sprites/index.json (see Sprites)
+samples/      sample science data for demos and tours: volumes, segmentations (see Samples)
 thumbs/       small JPG thumbnails, one per asset
 assets.json   machine-readable index of every asset (query this from apps)
-tools/        build_manifest.py (regenerates assets.json) + the scripts that made the assets
+tools/        build_manifest.py (regenerates assets.json) + the scripts that made the assets and data
 ```
 
 ## Assets
@@ -45,6 +46,15 @@ tools/        build_manifest.py (regenerates assets.json) + the scripts that mad
 URL, size, scale (pixels per Å), kind, PDB id and the recipes and ingredient names that use each. See
 [sprites/README.md](sprites/README.md) (scale convention, loading, citations). Licence: [CC BY 4.0](sprites/LICENSE). Regenerate the
 index with `python tools/build_sprites_index.py`.
+
+## Samples
+
+`samples/` holds small copies of public science data that demos, examples and tours load by URL. Each folder has a README
+with the source, licence, files, checksums and how they were made. They are not in `assets.json`.
+
+| folder | what | licence | size |
+|---|---|---|---|
+| [samples/empiar-12534/](samples/empiar-12534/README.md) | a cryo-ET tomogram of a yeast mitochondrion and its membrane labels (EMPIAR-12534), binned by 3 | CC0 | 40 MB |
 
 ## How they were made
 
