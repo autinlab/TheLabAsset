@@ -1,5 +1,6 @@
 # Surface morphometrics (github.com/baradlab/surface_morphometrics, 2.0.0b1, commit 78c7a91) on EMPIAR-12534's
-# ts_005 membrane labels binned by 3 (samples/empiar-12534/YTC043_2_lam3_1_ts_005_labels_bin3.mrc), in Å.
+# ts_005 membrane labels binned by 3 (samples/empiar-12534/YTC043_2_lam3_1_ts_005_labels_bin3.mrc), in Å. Scaled to
+# the binned voxel (29.94 Å): extrapolation_distance 45 (15 cut the surface into lace) and target_area 900.
 # Put the labels in ./segmentations/, then from this folder:
 #   morphometrics make_meshes config.yml
 #   morphometrics pycurv config.yml YTC043_2_lam3_1_ts_005_labels_bin3_IMM.surface.vtp
@@ -16,9 +17,9 @@ cores: 8
 surface_generation:
   angstroms: true
   ultrafine: false
-  extrapolation_distance: 15
+  extrapolation_distance: 45
   isotropic_remesh: true
-  target_area: 100.0
+  target_area: 900.0
   simplify: false
   simplify_max_triangles: 300000
   octree_depth: 9
