@@ -1,0 +1,69 @@
+# Surface morphometrics (github.com/baradlab/surface_morphometrics, 2.0.0b1, commit 78c7a91) on EMPIAR-12534's
+# ts_005 membrane labels binned by 3 (samples/empiar-12534/YTC043_2_lam3_1_ts_005_labels_bin3.mrc), in Å. Scaled to
+# the binned voxel (29.94 Å): extrapolation_distance 45 (15 cut the surface into lace) and target_area 900.
+# Put the labels in ./segmentations/, then from this folder:
+#   morphometrics make_meshes config.yml
+#   morphometrics pycurv config.yml YTC043_2_lam3_1_ts_005_labels_bin3_IMM.surface.vtp
+#   morphometrics pycurv config.yml YTC043_2_lam3_1_ts_005_labels_bin3_OMM.surface.vtp
+#   morphometrics distances_orientations config.yml YTC043_2_lam3_1_ts_005_labels_bin3.mrc
+seg_dir: ./segmentations/
+tomo_dir: ./tomograms/
+work_dir: ./morphometrics/
+exp_name: empiar_12534_ts005
+segmentation_values:
+  IMM: 1
+  OMM: 2
+cores: 8
+surface_generation:
+  angstroms: true
+  ultrafine: false
+  extrapolation_distance: 45
+  isotropic_remesh: true
+  target_area: 900.0
+  simplify: false
+  simplify_max_triangles: 300000
+  octree_depth: 9
+  point_weight: 0.7
+  neighbor_count: 400
+  smoothing_iterations: 1
+curvature_measurements:
+  radius_hit: 90
+  min_component: 30
+  exclude_borders: 10
+distance_and_orientation_measurements:
+  mindist: 30
+  maxdist: 4000
+  tolerance: 1.0
+  verticality: true
+  intra: &id001
+  - IMM
+  - OMM
+  relative_orientation: true
+  inter:
+    IMM:
+    - OMM
+density_sampling:
+  sample_spacing: 2.5
+  scan_range: 100
+thickness_measurements:
+  average_radius: 120
+  fit_curve: true
+  components: *id001
+mesh_refinement:
+  iterations: 6
+  damping_factor: 0.9
+  monolayer: false
+  xcorr_iterations:
+  - 1
+  - 2
+  - 3
+  average_radius: 250
+  average_radius_decay: 1.0
+  average_radius_min: 120.0
+  max_total_offset: 80
+  smooth_offsets: true
+  offset_smoothing_radius: 250
+  laplacian_iterations: 5
+  laplacian_lambda: 0.5
+  lowpass_sigma: 0
+  convergence_threshold: 0.5
