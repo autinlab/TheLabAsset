@@ -49,11 +49,12 @@ index with `python tools/build_sprites_index.py`.
 
 ## Samples
 
-`samples/` holds small copies of public science data that demos, examples and tours load by URL. Each folder has a README
+`samples/` holds small copies of public science data, and simulated data, that demos, examples and tours load by URL. Each folder has a README
 with the source, licence, files, checksums and how they were made. They are not in `assets.json`.
 
 | folder | what | licence | size |
 |---|---|---|---|
+| [samples/christmas-tree/](samples/christmas-tree/README.md) | a Christmas tree made of proteins and DNA (BinaryCIF), and a simulated cryo-ET tomogram of it | PDB data CC0, the rest not stated yet | 20 MB |
 | [samples/empiar-12534/](samples/empiar-12534/README.md) | a cryo-ET tomogram of a yeast mitochondrion and its membrane labels (EMPIAR-12534), binned by 3 | CC0 | 40 MB |
 | [samples/nuclear-pore/](samples/nuclear-pore/README.md) | a coarse-grained LAMMPS trajectory: a capsid entering a nuclear pore complex, 525,304 beads, 5 or 29 frames | not stated yet | 39 + 86 MB |
 
